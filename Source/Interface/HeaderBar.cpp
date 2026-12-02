@@ -1,5 +1,6 @@
 #include "HeaderBar.h"
 
+#include "AcnaBrand.h"
 #include "AcnaTheme.h"
 
 namespace acna
@@ -116,11 +117,7 @@ void HeaderBar::paint (juce::Graphics& g)
 
     // Identity block.
     const juce::Rectangle<float> logoArea (16.0f, 12.0f, 46.0f, 46.0f);
-    theme::drawLogo (g, logoArea);
-
-    g.setFont (theme::mono (9.0f, true));
-    g.setColour (theme::violet);
-    g.drawText ("ACNA", 74, 10, 120, 12, juce::Justification::centredLeft);
+    acna::brand::drawMark (g, logoArea, theme::text, theme::violet);
 
     g.setFont (theme::display (25.0f));
     g.setColour (theme::text);

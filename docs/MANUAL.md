@@ -1,4 +1,4 @@
-# ACNA DISFIGURE — Manual (V0.8)
+# ACNA DISFIGURE â€” Manual (V0.8)
 
 A polyphonic drone instrument built from a granular cloud, with a spectral freeze stage, a filter and
 effects matrix, and a sample editor behind the SOURCE page.
@@ -9,7 +9,7 @@ effects matrix, and a sample editor behind the SOURCE page.
 
 **Installer:** run `ACNA_DISFIGURE_0.3.0_Setup.exe` (when built with `-Installer`). VST3 goes to
 `C:\Program Files\Common Files\VST3\ACNA DISFIGURE.vst3`, standalone to
-`C:\Program Files\ACNA AUDIO\ACNA DISFIGURE\`.
+`C:\Program Files\ACNA Audio\ACNA DISFIGURE\`.
 
 **Zip:** copy the `.vst3` into the VST3 folder and run the standalone for the same engine without a
 host.
@@ -96,7 +96,7 @@ under the instrument; it is there for effect use, not required for playing.
 scan control.
 
 The `LEARN` row maps six targets to MIDI controllers: macros 1-4, output gain and time. Click a target
-(`M1`�`TIME`), move a controller, and the CC number appears on the button. Mappings are saved in the
+(`M1`…`TIME`), move a controller, and the CC number appears on the button. Mappings are saved in the
 session.
 
 ---
@@ -259,7 +259,7 @@ Patches also set the stretch parameters so the SOURCE page stays in the same wor
 ### User presets
 
 The patch menu also contains **SAVE CURRENT PRESET...** and **LOAD PRESET...**, plus every `.acnap`
-file found in `Documents\ACNA Audio` (including the `DISFIGURE\Presets` folder), i.e. `Documents\ACNA Audio\DISFIGURE\Presets`. Presets store the full parameter state (not the audio
+file found in `Documents\ACNA Audio\DISFIGURE\Presets`. Presets store the full parameter state (not the audio
 source). They can be shared between projects.
 
 ---

@@ -1,22 +1,23 @@
-#pragma once
+﻿#pragma once
 
 #include <juce_gui_basics/juce_gui_basics.h>
+#include "AcnaBrandTheme.h"
 
 namespace acna::theme
 {
 
 //==============================================================================
 // Near-black indigo, electric violet, spectral cyan.
-inline const juce::Colour background    { 0xff07060d };
-inline const juce::Colour backgroundLow { 0xff040309 };
-inline const juce::Colour panel         { 0xff0e0c18 };
-inline const juce::Colour panelDeep     { 0xff0a0812 };
-inline const juce::Colour panelTop      { 0xff151228 };
-inline const juce::Colour edge          { 0xff231f38 };
-inline const juce::Colour edgeBright    { 0xff3b3359 };
-inline const juce::Colour text          { 0xffeeebf8 };
-inline const juce::Colour muted         { 0xff8b86a6 };
-inline const juce::Colour faint         { 0xff4b4664 };
+inline  juce::Colour background    { 0xff07060d };
+inline  juce::Colour backgroundLow { 0xff040309 };
+inline  juce::Colour panel         { 0xff0e0c18 };
+inline  juce::Colour panelDeep     { 0xff0a0812 };
+inline  juce::Colour panelTop      { 0xff151228 };
+inline  juce::Colour edge          { 0xff231f38 };
+inline  juce::Colour edgeBright    { 0xff3b3359 };
+inline  juce::Colour text          { 0xffeeebf8 };
+inline  juce::Colour muted         { 0xff8b86a6 };
+inline  juce::Colour faint         { 0xff4b4664 };
 
 inline const juce::Colour violet        { 0xff8b5cf6 };
 inline const juce::Colour violetBright  { 0xffa78bfa };
@@ -162,4 +163,30 @@ inline void drawChip (juce::Graphics& g, juce::Rectangle<float> bounds,
     g.drawText (value, inner, juce::Justification::centredLeft);
 }
 
+
+inline void refreshBrandPalette()
+{
+    const auto& p = acna::brandtheme::palette();
+    background = p.background;
+    backgroundLow = p.backgroundAlt;
+    panel = p.surface;
+    panelDeep = p.backgroundAlt;
+    panelTop = p.surfaceAlt;
+    edge = p.border;
+    edgeBright = p.borderStrong;
+    text = p.text;
+    muted = p.textMuted;
+    faint = p.textFaint;
+}
+
+inline struct BrandThemeInit
+{
+    BrandThemeInit()
+    {
+        acna::brandtheme::initProduct (acna::brandtheme::Product::Disfigure);
+        refreshBrandPalette();
+        acna::brandtheme::addListener ([] { refreshBrandPalette(); });
+    }
+} brandThemeInit;
 } // namespace acna::theme
+

@@ -1,6 +1,7 @@
 #include "PluginProcessor.h"
 #include "PluginEditor.h"
 
+#include "AcnaUserPaths.h"
 #include "Core/DestructiveOps.h"
 #include "DSP/Stretch/StretchRenderJob.h"
 
@@ -1651,65 +1652,22 @@ bool AcnaAudioProcessor::applySpectralEdit (SpectralOperation operation, float g
 //==============================================================================
 juce::File AcnaAudioProcessor::getUserPresetRoot()
 {
-    auto root = juce::File::getSpecialLocation (juce::File::userDocumentsDirectory)
-                    .getChildFile ("ACNA Audio");
-
-    if (! root.isDirectory())
-        root.createDirectory();
-
-    return root;
+    return acna::userpaths::documentsRoot();
 }
 
 juce::File AcnaAudioProcessor::getUserPresetDirectory()
 {
-    // Matches the shared ACNA layout: Documents\ACNA Audio\<PRODUCT>\Presets.
-    auto directory = getUserPresetRoot().getChildFile ("DISFIGURE").getChildFile ("Presets");
-
-    if (! directory.isDirectory())
-        directory.createDirectory();
-
-    return directory;
+    // Shared ACNA layout: Documents\ACNA Audio\DISFIGURE\Presets.
+    return acna::userpaths::presets ("DISFIGURE");
 }
 
 juce::Array<juce::File> AcnaAudioProcessor::getUserPresetFiles() const
 {
     juce::Array<juce::File> files;
-
-    // Scan the product folder and the shared root so presets dropped anywhere
-    // under Documents\ACNA Audio are visible.
-    const auto root = juce::File::getSpecialLocation (juce::File::userDocumentsDirectory)
-                          .getChildFile ("ACNA Audio");
-
-    const juce::Array<juce::File> directories
-    {
-        root.getChildFile ("DISFIGURE").getChildFile ("Presets"),
-        root.getChildFile ("DISFIGURE"),
-        root
-    };
-
-    for (const auto& directory : directories)
-        if (directory.isDirectory())
-            directory.findChildFiles (files, juce::File::findFiles, false, "*.acnap");
-
-    juce::Array<juce::File> unique;
-
-    for (const auto& file : files)
-    {
-        bool seen = false;
-
-        for (const auto& existing : unique)
-            if (existing == file)
-            {
-                seen = true;
-                break;
-            }
-
-        if (! seen)
-            unique.add (file);
-    }
-
-    unique.sort();
-    return unique;
+    acna::userpaths::presets ("DISFIGURE").findChildFiles (
+        files, juce::File::findFiles, false, "*.acnap");
+    files.sort();
+    return files;
 }
 
 bool AcnaAudioProcessor::saveUserPreset (const juce::File& file, juce::String& error)

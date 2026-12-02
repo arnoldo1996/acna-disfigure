@@ -79,12 +79,14 @@ set(ACNA_UI_SOURCES
 # Plugin: VST3 + standalone.
 # ---------------------------------------------------------------------------
 juce_add_plugin(ACNA_DISFIGURE
-    COMPANY_NAME "ACNA AUDIO"
+    COMPANY_NAME "ACNA Audio"
     BUNDLE_ID "audio.acna.disfigure"
     PLUGIN_MANUFACTURER_CODE Acna
-    PLUGIN_CODE Dfig
+    PLUGIN_CODE AcDf
     FORMATS VST3 Standalone
     PRODUCT_NAME "ACNA DISFIGURE"
+    PLUGIN_CATEGORY "Instrument"
+    VST3_CATEGORIES "Instrument"
     DESCRIPTION "Spectral manipulation environment - waveform, stretch, granular, spectral, matrix"
     IS_SYNTH TRUE
     NEEDS_MIDI_INPUT TRUE
@@ -92,7 +94,9 @@ juce_add_plugin(ACNA_DISFIGURE
     IS_MIDI_EFFECT FALSE
     EDITOR_WANTS_KEYBOARD_FOCUS TRUE
     COPY_PLUGIN_AFTER_BUILD TRUE
-)
+    ICON_BIG "${CMAKE_CURRENT_SOURCE_DIR}/Assets/acna-icon.png"
+    ICON_SMALL "${CMAKE_CURRENT_SOURCE_DIR}/Assets/acna-icon.png"
+    )
 
 target_sources(ACNA_DISFIGURE PRIVATE
     Source/Plugin/PluginProcessor.cpp

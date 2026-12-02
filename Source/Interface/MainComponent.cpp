@@ -1,4 +1,4 @@
-#include "MainComponent.h"
+﻿#include "MainComponent.h"
 
 #include "AcnaTheme.h"
 
@@ -257,6 +257,11 @@ void MainComponent::showInfo()
 //==============================================================================
 bool MainComponent::keyPressed (const juce::KeyPress& key)
 {
+    if (acna::brandtheme::handleThemeKey (key))
+    {
+        repaint();
+        return true;
+    }
     const bool command = key.getModifiers().isCommandDown();
 
     if (key == juce::KeyPress::spaceKey)
@@ -315,3 +320,4 @@ bool MainComponent::keyPressed (const juce::KeyPress& key)
 }
 
 } // namespace acna
+
